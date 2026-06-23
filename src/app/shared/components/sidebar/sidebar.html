@@ -1,0 +1,205 @@
+<!-- <p>{{role}}</p>
+<div class="sidebar">
+
+  <h4 class="logo">
+    HelpDesk
+  </h4>
+
+  <ul>
+
+    <li>
+      <a routerLink="/dashboard">
+        Dashboard
+      </a>
+    </li>
+
+    @if(role === 'EMPLOYEE'){
+
+      <li>
+        <a routerLink="/create-ticket">
+          Create Ticket
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/tickets">
+          My Tickets
+        </a>
+      </li>
+
+    }
+
+    @if(role === 'AGENT'){
+
+      <li>
+        <a routerLink="/tickets">
+          Assigned Tickets
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/update-ticket">
+          Update Ticket
+        </a>
+      </li>
+
+    }
+
+    @if(role === 'ADMIN'){
+
+      <li>
+        <a routerLink="/tickets">
+          All Tickets
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/assign-ticket">
+          Assignments
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/users">
+          Users
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/user-management">
+          User Management
+        </a>
+      </li>
+
+      <li>
+
+        <a (click)="toggleReports()">
+          Reports
+        </a>
+
+        @if(showReports){
+
+          <ul>
+
+            <li>
+              <a routerLink="/dashboard-report">
+                Dashboard Report
+              </a>
+            </li>
+
+            <li>
+              <a routerLink="/priority-report">
+                Priority Report
+              </a>
+            </li>
+
+            <li>
+              <a routerLink="/performance-report">
+                Performance Report
+              </a>
+            </li>
+
+          </ul>
+
+        }
+
+      </li>
+
+    }
+
+  </ul>
+
+</div> -->
+
+<div class="sidebar">
+
+  <h4 class="logo">
+    HelpDesk
+  </h4>
+
+  <ul>
+
+    <li>
+      <a routerLink="/dashboard">Dashboard</a>
+    </li>
+
+    <!-- EMPLOYEE -->
+    <ng-container *ngIf="role === 'EMPLOYEE'">
+
+      <li>
+        <a routerLink="/create-ticket">Create Ticket</a>
+      </li>
+
+      <li>
+        <a routerLink="/tickets">My Tickets</a>
+      </li>
+
+    </ng-container>
+
+    <!-- AGENT -->
+    <ng-container *ngIf="role === 'AGENT'">
+
+      <li>
+        <a routerLink="/tickets">Assigned Tickets</a>
+      </li>
+
+      <li>
+        <a routerLink="/update-ticket">Update Ticket</a>
+      </li>
+
+    </ng-container>
+
+    <!-- ADMIN -->
+    <ng-container *ngIf="role === 'ADMIN'">
+
+      <li>
+        <a routerLink="/tickets">All Tickets</a>
+      </li>
+
+      <li>
+        <a routerLink="/assign-ticket">Assignments</a>
+      </li>
+
+      <li>
+        <a routerLink="/users">Users</a>
+      </li>
+
+      <li>
+        <a routerLink="/user-management">User Management</a>
+      </li>
+
+      <li>
+
+        <a (click)="toggleReports()">
+          Reports
+        </a>
+
+        <ul *ngIf="showReports">
+
+          <li>
+            <a routerLink="/dashboard-report">
+              Dashboard Report
+            </a>
+          </li>
+
+          <li>
+            <a routerLink="/priority-report">
+              Priority Report
+            </a>
+          </li>
+
+          <li>
+            <a routerLink="/performance-report">
+              Performance Report
+            </a>
+          </li>
+
+        </ul>
+
+      </li>
+
+    </ng-container>
+
+  </ul>
+
+</div>

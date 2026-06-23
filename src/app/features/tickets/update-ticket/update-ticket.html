@@ -1,0 +1,82 @@
+<div class="container mt-4">
+
+  <div class="card shadow">
+
+    <div class="card-body">
+
+      <h2>Update Ticket</h2>
+
+      <form
+        [formGroup]="updateForm"
+        (ngSubmit)="updateStatus()">
+
+        <div class="mb-3">
+
+          <label>Ticket</label>
+
+          <select
+            class="form-select"
+            formControlName="ticketId">
+
+            <option value="">
+              Select Ticket
+            </option>
+
+            @for(ticket of tickets; track ticket.id){
+
+              <option [value]="ticket.id">
+
+                {{ticket.id}} - {{ticket.title}}
+
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+        <div class="mb-3">
+
+          <label>Status</label>
+
+          <select
+            class="form-select"
+            formControlName="status">
+
+            <option value="OPEN">OPEN</option>
+            <option value="IN_PROGRESS">IN_PROGRESS</option>
+            <option value="RESOLVED">RESOLVED</option>
+            <option value="CLOSED">CLOSED</option>
+
+          </select>
+
+        </div>
+
+        <div class="mb-3">
+
+          <label>Remarks</label>
+
+          <textarea
+            rows="4"
+            class="form-control"
+            formControlName="remarks">
+          </textarea>
+
+        </div>
+
+        <button
+          class="btn btn-success"
+          type="submit">
+
+          Update Ticket
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

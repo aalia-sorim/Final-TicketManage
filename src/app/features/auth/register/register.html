@@ -1,0 +1,103 @@
+<div class="register-container">
+
+  <div class="register-card">
+
+    <h1>Create Account</h1>
+
+    <p class="subtitle">
+      Register to access the Help Desk System
+    </p>
+
+    <form
+      [formGroup]="registerForm"
+      (ngSubmit)="onRegister()">
+
+      <div class="mb-3">
+
+        <label>Username</label>
+
+        <input
+          type="text"
+          class="form-control"
+          formControlName="username">
+
+      </div>
+
+      <div class="mb-3">
+
+        <label>Email</label>
+
+        <input
+          type="email"
+          class="form-control"
+          formControlName="email">
+
+      </div>
+
+      <div class="mb-3">
+
+        <label>Password</label>
+
+        <input
+          type="password"
+          class="form-control"
+          formControlName="password">
+
+      </div>
+
+      <div class="mb-3">
+
+        <label>Confirm Password</label>
+
+        <input
+          type="password"
+          class="form-control"
+          formControlName="confirmPassword">
+
+      </div>
+
+      <div class="mb-3">
+
+        <label>Role</label>
+
+        <select
+          class="form-select"
+          formControlName="role">
+
+          <option value="EMPLOYEE">
+            Employee
+          </option>
+
+          <option value="AGENT">
+            Agent
+          </option>
+          <option value="ADMIN">
+            Admin
+          </option>
+        </select>
+
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-success w-100">
+
+        Register
+
+      </button>
+
+    </form>
+
+    <div class="login-link">
+
+      Already have an account?
+
+      <a routerLink="/login">
+        Login
+      </a>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,1 +1,27 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: Inter, sans-serif;
+}
+
+body {
+  background: #f4f7fc;
+}
+
+.page-container {
+  min-height: 100vh;
+}
+
+.card-shadow {
+  box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}

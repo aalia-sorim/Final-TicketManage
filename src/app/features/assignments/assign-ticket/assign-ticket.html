@@ -1,0 +1,77 @@
+<div class="container mt-4">
+
+  <div class="card shadow">
+
+    <div class="card-body">
+
+      <h2>Assign Ticket</h2>
+
+      <form
+        [formGroup]="assignForm"
+        (ngSubmit)="assignTicket()">
+
+        <div class="mb-3">
+
+          <label>Ticket</label>
+
+          <select
+  class="form-select"
+  formControlName="ticketId">
+
+  <option value="">
+    Select Ticket
+  </option>
+
+  @for(ticket of tickets; track ticket.id){
+
+    <option [value]="ticket.id">
+
+      {{ticket.id}} - {{ticket.title}}
+
+    </option>
+
+  }
+
+</select>
+
+        </div>
+
+        <div class="mb-3">
+
+          <label>Agent</label>
+
+          <select
+            class="form-select"
+            formControlName="agent">
+
+            <option value="">
+              Select Agent
+            </option>
+
+            @for(agent of agents; track agent){
+
+            <option [value]="agent">
+              {{agent}}
+            </option>
+
+            }
+
+          </select>
+
+        </div>
+
+        <button
+          class="btn btn-primary"
+          type="submit">
+
+          Assign Ticket
+
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

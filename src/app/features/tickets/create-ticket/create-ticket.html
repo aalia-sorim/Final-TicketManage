@@ -1,0 +1,88 @@
+<div class="container mt-4">
+
+  <div class="ticket-card">
+
+    <h2>Create Ticket</h2>
+
+    <form
+      [formGroup]="ticketForm"
+      (ngSubmit)="onSubmit()">
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Ticket Title
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          formControlName="title">
+
+      </div>
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Description
+        </label>
+
+        <textarea
+          rows="5"
+          class="form-control"
+          formControlName="description">
+        </textarea>
+
+      </div>
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Category
+        </label>
+
+        <select
+          class="form-select"
+          formControlName="category">
+
+          <option value="">
+            Select Category
+          </option>
+
+          <option value="Hardware">
+            Hardware
+          </option>
+
+          <option value="Software">
+            Software
+          </option>
+
+          <option value="Network">
+            Network
+          </option>
+
+          <option value="Email">
+            Email
+          </option>
+
+          <option value="Access Request">
+            Access Request
+          </option>
+
+        </select>
+
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary">
+
+        Submit Ticket
+
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
